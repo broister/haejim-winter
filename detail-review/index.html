@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>해짐 상세페이지 1차 수정 화면</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700&family=Noto+Sans+KR:wght@400;700&display=swap">
+<style>:root{color-scheme:light dark;--bg:light-dark(#f4efe8,#1b1916);--ink:light-dark(#1e1c18,#f1ebe1);--sub:light-dark(#5f584d,#b9b0a2);--line:light-dark(#d3cabc,#443f37);--red:light-dark(#7a1f2b,#eb9aa4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:860px;margin:auto;padding:36px 16px 64px}h1,h2{font-family:"Nanum Myeongjo",serif;line-height:1.3;margin:0 0 12px;text-wrap:balance}h1{font-size:clamp(30px,7vw,44px)}h2{font-size:25px}p{margin:0 0 16px;max-width:40em}
+section{border-top:1px solid var(--line);padding:36px 0 20px;margin-top:20px}.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:20px 0}@media(min-width:700px){.pair{gap:32px;max-width:720px}}
+figure{margin:0}figcaption{font-weight:700;margin-bottom:6px;color:var(--sub)}.n figcaption{color:var(--red)}
+.pair button{display:block;width:100%;padding:0;border:1px solid var(--line);background:none;cursor:zoom-in}.n button{border:2px solid var(--red)}img{display:block;width:100%;height:auto}button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.why{color:var(--sub);font-size:15px}.why b{display:block;color:var(--ink)}li{margin-bottom:8px}ul{padding-left:20px;margin:0}
+dialog{border:0;padding:0;background:#000;width:min(100vw,430px);max-width:100vw;max-height:100dvh;overflow:auto}dialog::backdrop{background:#000c}dialog button{position:sticky;top:0;width:100%;min-height:48px;border:0;background:#1e1c18;color:#fff;font:700 16px "Noto Sans KR",sans-serif}</style></head><body><main>
+<h1>해짐 상세페이지<br>1차 수정 화면</h1>
+<p>1차 수정안을 바탕으로, 주머니 No.004의 휴대폰 화면(폭 390px)에 임시로 얹어 본 모습입니다. 검토용이며 쇼핑몰에는 아직 적용하지 않았습니다.</p>
+<p>이미지를 누르면 크게 볼 수 있습니다.</p>
+<section><h2>가격과 크기를 첫 화면에</h2><p>지금은 가격이 첫 화면 밖에 있습니다. 상품명 아래에 가격, 크기, “하나뿐인 이 제품을 보내드립니다.” 세 줄을 모으고, 대표 사진의 위쪽 여백을 줄여 첫 화면 안에 넣었습니다.</p>
+<div class="pair"><figure><figcaption>지금</figcaption><button data-s="a1.jpg" aria-label="지금 첫 화면 크게 보기"><img src="a1.jpg" width="724" height="1568" alt="지금: 첫 화면"></button></figure>
+<figure class="n"><figcaption>수정안</figcaption><button data-s="a2.jpg" aria-label="수정안 첫 화면 크게 보기"><img src="a2.jpg" width="724" height="1568" alt="수정안: 첫 화면"></button></figure></div>
+<p class="why"><b>보내주신 안과 다른 점</b> 주신 구성을 따랐습니다. ONE OF ONE은 맨 위 띠에 이미 있어 뺐습니다.</p></section>
+<section><h2>탭은 따라오지 않게, 하단 버튼은 낮게</h2><p>스크롤할 때 사진을 가리던 탭의 고정을 풀었습니다. 하단 바는 70px에서 54px로 약 23% 낮췄습니다.</p>
+<div class="pair"><figure><figcaption>지금</figcaption><button data-s="b1.jpg" aria-label="지금 상세 사진을 볼 때 크게 보기"><img src="b1.jpg" width="724" height="1568" alt="지금: 상세 사진을 볼 때"></button></figure>
+<figure class="n"><figcaption>수정안</figcaption><button data-s="b2.jpg" aria-label="수정안 상세 사진을 볼 때 크게 보기"><img src="b2.jpg" width="724" height="1568" alt="수정안: 상세 사진을 볼 때"></button></figure></div>
+<p class="why"><b>보내주신 안과 다른 점</b> 25~35%까지 줄이면 버튼이 35px 안팎이라 누르기 작습니다. 그래서 버튼 높이 44px를 기준으로 잡았습니다.</p></section>
+<section><h2>구매 버튼이 겹치지 않게</h2><p>본문의 구매 버튼이 화면에 보이는 동안에는 하단 바를 숨깁니다. 지나가면 다시 나옵니다. 탭의 숫자 0도 숨기고, 후기나 문의가 생기면 숫자를 다시 보여줍니다.</p>
+<div class="pair"><figure><figcaption>지금</figcaption><button data-s="c1.jpg" aria-label="지금 구매 버튼 부근 크게 보기"><img src="c1.jpg" width="724" height="1568" alt="지금: 구매 버튼 부근"></button></figure>
+<figure class="n"><figcaption>수정안</figcaption><button data-s="c2.jpg" aria-label="수정안 구매 버튼 부근 크게 보기"><img src="c2.jpg" width="724" height="1568" alt="수정안: 구매 버튼 부근"></button></figure></div>
+<p class="why"><b>보내주신 안과 다른 점</b> 추천하신 “상단 1회 + 하단 고정” 구조는 지금과 같아서, 버튼을 옮기거나 지우지 않습니다. 탭 이름도 한글 그대로 둡니다.</p></section>
+<section><h2>착용 사진은 “착용 예시”로</h2><p>다른 번호의 가방이라는 안내를 사진 아래에서 위로 올렸습니다. 사진을 보기 전에 먼저 읽게 됩니다.</p>
+<div class="pair"><figure><figcaption>지금</figcaption><button data-s="d1.jpg" aria-label="지금 착용 사진 크게 보기"><img src="d1.jpg" width="724" height="1568" alt="지금: 착용 사진"></button></figure>
+<figure class="n"><figcaption>수정안</figcaption><button data-s="d2.jpg" aria-label="수정안 착용 사진 크게 보기"><img src="d2.jpg" width="724" height="1568" alt="수정안: 착용 사진"></button></figure></div>
+<p class="why"><b>보내주신 안과 다른 점</b> FIT REFERENCE 대신 바로 읽히는 한글로 바꿨습니다. 크기가 다른 가방이라 “착용감 참고용”이라는 말도 뺐습니다.</p></section>
+<section><h2>적용 전에 확인할 것</h2><ul><li>주머니 말고 다른 품목은 대표 사진 여백과 치수 항목이 달라 품목별로 맞춰야 합니다.</li><li>크기는 상세페이지의 SIZE 표에서 읽어 옵니다. No.004에서는 맞게 나왔고, 다른 번호는 아직 시험하지 않았습니다. 값이 없으면 표시하지 않습니다.</li><li>BUY IT NOW와 CART가 정상 작동하는지, 375~430px 휴대폰과 데스크톱에서 깨지지 않는지는 실제 적용할 때 검수합니다.</li><li>No.004 하나로 먼저 확인한 뒤 나머지 상품에 넓힙니다.</li></ul></section>
+</main><dialog aria-label="크게 보기"><button>닫기</button><img alt=""></dialog>
+<script>{const d=document.querySelector('dialog'),g=d.querySelector('img');document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{g.src=b.dataset.s;g.alt=b.firstElementChild.alt;d.showModal();d.scrollTop=0});d.onclick=()=>d.close()}</script></body></html>
