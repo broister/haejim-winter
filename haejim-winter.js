@@ -2,7 +2,10 @@
   if (window.__hjw) return; window.__hjw = true;
 
   /* ---------- 설정 ---------- */
-  var SEASON_END = new Date('2027-01-04T00:00:00+09:00'); // 이 날짜가 지나면 자동으로 사라짐
+  var NEWYEAR = new Date('2026-12-26T00:00:00+09:00');    // 이 날짜부터 트리 → 양, 눈 → 양털
+  var SEASON_END = new Date('2027-02-08T00:00:00+09:00'); // 설(2/7)이 지나면 자동으로 사라짐
+  var NOW = window.HJW_NOW ? new Date(window.HJW_NOW) : new Date();
+  var SHEEP = NOW >= NEWYEAR;
   var BASE = window.HJW_BASE || 'https://broister.github.io/haejim-winter/'; // mp3 6개를 올린 폴더
   var FILES = window.HJW_FILES || [
     'haejim-winter-01.mp3', 'haejim-winter-02.mp3', 'haejim-winter-03.mp3',
@@ -18,7 +21,7 @@
   var JMARK = 'data:image/png;base64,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'; // LP 가운데 J 서브마크
   /* -------------------------- */
 
-  if (new Date() > SEASON_END) return;
+  if (NOW >= SEASON_END) return;
 
   var css = ''
   + '.hjw{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:900;display:flex;align-items:center;font-family:inherit;-webkit-tap-highlight-color:transparent}'
@@ -44,6 +47,7 @@
   + '.hj-icons{position:relative}.hjw--hdr{position:static;left:auto;bottom:auto;z-index:auto;width:44px;height:44px;justify-content:center;flex:none}.hjw--hdr .hjw-disc{width:34px;height:34px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))}.hjw--hdr .hjw-label{width:14px;height:14px;margin:-7px 0 0 -7px;background-size:9px 9px}.hjw--hdr .hjw-arm{height:17px;width:2px;top:-3px;right:0}.hjw--hdr .hjw-arm:before{width:6px;height:6px;left:-2px;top:-2px}.hjw--hdr .hjw-panel{position:absolute;top:calc(100% + 6px);right:0;margin:0;padding:0 0 0 16px;height:40px;border-radius:20px;max-width:none;transform:translateY(-4px);visibility:hidden;transition:opacity .25s ease,transform .25s ease,visibility .25s;z-index:950}.hjw--hdr.is-open .hjw-panel{opacity:1;transform:none;visibility:visible;max-width:none}'
   + LOGO + '{position:relative}'
   + '.hjw-tree{position:absolute;left:-3px;bottom:calc(100% - 7px);width:18px;height:22px;pointer-events:none;line-height:0}'
+  + '.hjw-tree.is-sheep{left:59.2px;bottom:calc(100% - 3.6px);width:22px;height:auto}'
   + '.hjw-tree svg{display:block;width:100%;height:100%;overflow:visible}'
   + '.hjw-tw{animation:hjw-tw 2.4s ease-in-out infinite}.hjw-tw:nth-of-type(2n){animation-delay:.8s}.hjw-tw:nth-of-type(3n){animation-delay:1.6s}'
   + '@keyframes hjw-tw{50%{opacity:.35}}'
@@ -56,7 +60,7 @@
   if (logo) {
     var tree = document.createElement('span');
     tree.className = 'hjw-tree'; tree.setAttribute('aria-hidden', 'true');
-    tree.innerHTML = '<svg viewBox="0 0 32 40" xmlns="http://www.w3.org/2000/svg">'
+    tree.innerHTML = SHEEP ? '<svg viewBox="380 110 352 226" xmlns="http://www.w3.org/2000/svg"><g fill="#1c1b19" stroke="#1c1b19" stroke-width="16"><circle cx="520" cy="214" r="46"/><circle cx="562" cy="176" r="50"/><circle cx="616" cy="170" r="50"/><circle cx="662" cy="200" r="48"/><circle cx="676" cy="246" r="44"/><circle cx="640" cy="282" r="44"/><circle cx="584" cy="288" r="44"/><circle cx="530" cy="268" r="46"/></g><g fill="#fbf8f1"><circle cx="520" cy="214" r="46"/><circle cx="562" cy="176" r="50"/><circle cx="616" cy="170" r="50"/><circle cx="662" cy="200" r="48"/><circle cx="676" cy="246" r="44"/><circle cx="640" cy="282" r="44"/><circle cx="584" cy="288" r="44"/><circle cx="530" cy="268" r="46"/><path d="M520 190h150v90H520z"/></g><g fill="#C0303B" stroke="#1c1b19" stroke-width="8"><ellipse cx="454" cy="240" rx="62" ry="42" transform="rotate(-30 454 240)"/><ellipse cx="524" cy="203" rx="42" ry="23" transform="rotate(26 524 203)"/></g><path d="M592 208l56 56m0-56l-56 56" stroke="#C0303B" stroke-width="22" stroke-linecap="round"/></svg>' : '<svg viewBox="0 0 32 40" xmlns="http://www.w3.org/2000/svg">'
       + '<rect x="14" y="34" width="4" height="6" fill="#7a4a21"/>'
       + '<polygon points="16,19 29,35 3,35" fill="#0a8c47"/>'
       + '<polygon points="16,12 26,26 6,26" fill="#0c9a4f"/>'
@@ -70,7 +74,11 @@
       + '<circle class="hjw-tw" cx="8" cy="32" r="1.9" fill="#2f6bff"/>'
       + '<circle class="hjw-tw" cx="15" cy="31" r="2" fill="#ff2d2d"/>'
       + '</svg>';
+    if (SHEEP) tree.classList.add('is-sheep');
     logo.appendChild(tree);
+    // 양은 J 글자 위에 앉힘 (글꼴이 바뀌어도 J 위치를 재서 맞춤)
+    var place = function () { try { var a = logo.querySelector('a') || logo, cs = getComputedStyle(a), c = document.createElement('canvas').getContext('2d'); c.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily; var ls = parseFloat(cs.letterSpacing) || 0; tree.style.left = (c.measureText('HAE').width + 3 * ls + c.measureText('J').width / 2 - 12.5).toFixed(1) + 'px'; } catch (e) {} };
+    if (SHEEP) { place(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(place); }
   }
 
   /* ---------- 눈 내리는 효과 (클릭을 막지 않음, 기기의 움직임 줄이기 설정과 상관없이 모두에게 내림) ---------- */
@@ -78,7 +86,20 @@
     var cv = document.createElement('canvas');
     cv.className = 'hjw-snow'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv);
     var ctx = cv.getContext('2d'), W = 0, H = 0, flakes = [], raf = 0;
+    // 양털 한 뭉치: 둥근 털 여러 개를 겹치고 가운데에 곱슬 한 가닥
+    var tuft = function (f) {
+      ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(Math.sin(f.a) * .5 + f.o);
+      var r = f.r, i, q, B = [[-.75, .1, .62], [-.25, -.42, .68], [.42, -.3, .66], [.8, .16, .55], [.2, .38, .66], [-.4, .42, .55]];
+      ctx.fillStyle = 'rgba(95,85,70,.42)';
+      for (i = 0; i < 6; i++) { q = B[i]; ctx.beginPath(); ctx.arc(q[0] * r, q[1] * r, q[2] * r + .9, 0, 6.283); ctx.fill(); }
+      ctx.fillStyle = '#fffdf8';
+      for (i = 0; i < 6; i++) { q = B[i]; ctx.beginPath(); ctx.arc(q[0] * r, q[1] * r, q[2] * r, 0, 6.283); ctx.fill(); }
+      ctx.strokeStyle = 'rgba(95,85,70,.5)'; ctx.lineWidth = .7; ctx.beginPath();
+      ctx.arc(0, 0, r * .42, .4, 4.6); ctx.stroke(); ctx.restore();
+    };
     var mk = function (any) {
+      if (SHEEP) return { x: Math.random() * W, y: any ? Math.random() * H : -14, r: 2.1 + Math.random() * 2.1,
+               v: .22 + Math.random() * .4, a: Math.random() * 6.28, o: Math.random() * 6.28, w: .8 + Math.random() * 1.1 };
       return { x: Math.random() * W, y: any ? Math.random() * H : -8, r: 1 + Math.random() * 2.4,
                v: .35 + Math.random() * .8, a: Math.random() * 6.28, w: .3 + Math.random() * .7 };
     };
@@ -86,7 +107,7 @@
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
       W = window.innerWidth; H = window.innerHeight;
       cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var want = Math.round(Math.min(90, Math.max(28, W * H / 16000)));
+      var want = SHEEP ? Math.round(Math.min(34, Math.max(13, W * H / 32000))) : Math.round(Math.min(90, Math.max(28, W * H / 16000)));
       while (flakes.length < want) flakes.push(mk(true));
       flakes.length = want;
     };
@@ -95,7 +116,8 @@
       for (var i = 0; i < flakes.length; i++) {
         var f = flakes[i];
         f.y += f.v; f.a += .012; f.x += Math.sin(f.a) * f.w * .4;
-        if (f.y > H + 8) { flakes[i] = mk(false); continue; }
+        if (f.y > H + 14) { flakes[i] = mk(false); continue; }
+        if (SHEEP) { tuft(f); continue; }
         // 밝은 배경에서도 보이도록 그림자와 테두리를 함께 그림
         ctx.beginPath(); ctx.arc(f.x, f.y + .7, f.r + 1.1, 0, 6.283); ctx.fillStyle = 'rgba(95,85,70,.30)'; ctx.fill();
         ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fillStyle = 'rgba(255,255,255,.97)'; ctx.fill();
